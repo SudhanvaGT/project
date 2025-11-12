@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Find Specialized Doctors Near You</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js"></script>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #f2f8ff;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+    header {
+      background-color: #007bff;
+      color: white;
+      padding: 15px;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+    #controls {
+      margin: 15px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    input, select {
+      padding: 10px;
+      width: 250px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+      background-color: #007bff;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    #map {
+      height: 450px;
+      width: 90%;
+      margin: 0 auto;
+      border-radius: 10px;
+    }
+    .doctor-list {
+      width: 90%;
+      margin: 20px auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .doctor-card {
+      background: white;
+      border-radius: 10px;
+      padding: 10px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      text-align: left;
+      transition: 0.3s;
+    }
+    .doctor-card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+    .doctor-card h3 {
+      color: #007bff;
+      margin-bottom: 5px;
+    }
+    .back-btn {
+      background: #6c757d;
+    }
+  </style>
+</head>
+<body>
+  <header>Find Specialized Doctors Near You</header>
+
+  <div id="controls">
+    <select id="specialty">
+      <option value="">Select Specialty</option>
+      <option value="cardiologist">Cardiologist</option>
+      <option value="dentist">Dentist</option>
+      <option value="dermatologist">Dermatologist</option>
+      <option value="neurologist">Neurologist</option>
+      <option value="gynecologist">Gynecologist</option>
+      <option value="pediatrician">Pediatrician</option>
+      <option value="orthopedic">Orthopedic</option>
+      <option value="psychiatrist">Psychiatrist</option>
+      <option value="general">General Practitioner</option>
+    </select>
+    <button onclick="filterBySpecialty()">Find</button>
+    <button class="back-btn" onclick="goBack()">⬅ Back to Dashboard</button>
+  </div>
+
+  <div id="map"></div>
+  <div class="doctor-list" id="doctorList"></div>
+
+  <script>
+    let map;
+    let allDoctors = [];
+    let markers = [];
+
+    function initMap() {
+      if (!navigator.geolocation) {
+        alert("Geolocation is not supported by your browser.");
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(pos => {
+        const userLat = pos.coords.latitude;
+        const userLon = pos.coords.longitude;
+
+        map = L.map('map').setView([userLat, userLon], 13);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19,
+          attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+
+        L.marker([userLat, userLon])
+          .addTo(map)
+          .bindPopup("You are here")
+          .openPopup();
+
+        fetchNearbyDoctors(userLat, userLon);
+
+      }, err => {
+        alert("Unable to get your location. Please enable location access.");
+      });
+    }
+
+    // Fetch doctors from Overpass API (OpenStreetMap)
+    function fetchNearbyDoctors(lat, lon) {
+      const radius = 5000; // 5 km
+      const query = `
+        [out:json];
+        (
+          node["amenity"="doctors"](around:${radius},${lat},${lon});
+          node["amenity"="clinic"](around:${radius},${lat},${lon});
+          node["amenity"="hospital"](around:${radius},${lat},${lon});
+        );
+        out center;
+      `;
+
+      fetch("https://overpass-api.de/api/interpreter", {
+        method: "POST",
+        body: query
+      })
+      .then(res => res.json())
+      .then(data => {
+        allDoctors = data.elements.map(d => ({
+          name: d.tags.name || "Unnamed Doctor/Clinic",
+          specialty: d.tags.specialty || d.tags["healthcare:specialty"] || "General Practice",
+          lat: d.lat,
+          lon: d.lon,
+          type: d.tags.amenity
+        }));
+        displayDoctors(allDoctors);
+      })
+      .catch(() => alert("Failed to fetch nearby doctors. Try again later."));
+    }
+
+    function displayDoctors(doctors) {
+      markers.forEach(m => map.removeLayer(m));
+      markers = [];
+
+      const list = document.getElementById("doctorList");
+      list.innerHTML = "";
+
+      doctors.forEach(doc => {
+        const marker = L.marker([doc.lat, doc.lon]).addTo(map);
+        marker.bindPopup(`<b>${doc.name}</b><br>${doc.specialty}`);
+        markers.push(marker);
+
+        const div = document.createElement("div");
+        div.className = "doctor-card";
+        div.innerHTML = `<h3>${doc.name}</h3>
+                         <p><b>Specialty:</b> ${doc.specialty}</p>
+                         <p><b>Type:</b> ${doc.type}</p>`;
+        list.appendChild(div);
+      });
+
+      if (doctors.length === 0) {
+        list.innerHTML = "<p>No specialized doctors found nearby.</p>";
+      }
+    }
+
+    // Filter by selected specialty
+    function filterBySpecialty() {
+      const specialty = document.getElementById("specialty").value.toLowerCase();
+
+      if (!specialty) {
+        displayDoctors(allDoctors);
+        return;
+      }
+
+      const filtered = allDoctors.filter(d => 
+        d.specialty.toLowerCase().includes(specialty) ||
+        d.name.toLowerCase().includes(specialty)
+      );
+
+      displayDoctors(filtered);
+
+      // Zoom map to the filtered doctors
+      if (filtered.length > 0) {
+        const group = L.featureGroup(filtered.map(doc => L.marker([doc.lat, doc.lon])));
+        map.fitBounds(group.getBounds().pad(0.2));
+      }
+    }
+
+    function goBack() {
+      window.location.href = "patient-dashboard.html"; // update link to your dashboard
+    }
+
+    window.onload = initMap;
+  </script>
+</body>
+</html>

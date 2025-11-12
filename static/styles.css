@@ -1,0 +1,1022 @@
+/* General Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f4f7f6; /* Light background */
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Header Styling */
+.site-header {
+    background-color: #000000; /* Dark background to match the logo image */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+}
+
+.logo {
+    /* No direct text styling needed anymore, but keeping the div for potential alignment */
+    display: flex; /* Helps align the image if needed */
+    align-items: center;
+}
+
+.logo img {
+    height: 40px; /* Adjust height as needed */
+    /* If the image appears too wide, you might also set max-width: 100%; */
+}
+
+
+.main-nav a {
+    margin-left: 25px;
+    font-size: 1em;
+    font-weight: 400;
+    color: #ffffff; /* Changed to white for better contrast on dark header */
+    transition: color 0.3s;
+}
+
+.main-nav a:hover {
+    color: #8c8c8c; /* Lighter grey for hover */
+}
+
+/* Hero Section (Main Content) Styling */
+.hero-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-height: 70vh; /* Takes up most of the viewport height */
+    padding: 20px;
+    background: linear-gradient(135deg, #e0f7fa 0%, #b3e5fc 100%); /* Light gradient background */
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero-content h1 {
+    font-size: 2.8em;
+    margin-bottom: 20px;
+    color: #1a1a1a;
+}
+
+.hero-content p {
+    font-size: 1.2em;
+    margin-bottom: 40px;
+    color: #444;
+}
+
+/* Auth Buttons Styling */
+.auth-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px; /* Space between the buttons */
+    margin-top: 30px;
+}
+
+.btn {
+    padding: 14px 30px;
+    border-radius: 50px; /* Pill-shaped buttons */
+    font-weight: 600;
+    font-size: 1.1em;
+    transition: background-color 0.3s, transform 0.2s;
+    display: inline-block;
+    border: 2px solid transparent;
+}
+
+.btn-login {
+    background-color: #007bff; /* Primary blue for Login */
+    color: white;
+    border-color: #007bff;
+}
+
+.btn-login:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+}
+
+.btn-register {
+    background-color: transparent;
+    color: #007bff;
+    border-color: #007bff; /* Blue border for Register */
+}
+
+.btn-register:hover {
+    background-color: #007bff;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Footer Styling */
+.site-footer {
+    background-color: #343a40; /* Dark background */
+    color: #adb5bd;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9em;
+}
+
+/* Media Query for responsiveness */
+@media (max-width: 768px) {
+    .site-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .main-nav {
+        margin-top: 10px;
+    }
+
+    .main-nav a {
+        margin: 0 10px;
+    }
+
+    .hero-content h1 {
+        font-size: 2em;
+    }
+    
+    .auth-buttons {
+        flex-direction: column; /* Stack buttons vertically on small screens */
+        gap: 15px;
+    }
+
+    .btn {
+        width: 80%; /* Make buttons wider */
+        margin: 0 auto;
+    }
+}
+
+
+/* --- REGISTRATION FORM STYLES --- */
+
+.form-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+    min-height: 80vh;
+    background-color: #f0f7ff; /* A lighter, healthcare-friendly background */
+}
+
+.registration-container {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 550px; /* Max width for the form container */
+}
+
+.registration-container h2 {
+    color: #007bff;
+    font-size: 2em;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.registration-container p {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #555;
+}
+
+.registration-form {
+    display: grid;
+    /* Two columns for most form groups */
+    grid-template-columns: 1fr 1fr; 
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group.full-width {
+    /* Make address field span both columns */
+    grid-column: 1 / -1; 
+}
+
+.form-group label {
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #333;
+    font-size: 0.95em;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1em;
+    width: 100%;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #007bff;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
+}
+
+.checkbox-group {
+    grid-column: 1 / -1; /* Span both columns */
+    display: flex;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: auto;
+    margin-right: 10px;
+}
+
+.full-width-btn {
+    grid-column: 1 / -1; /* Span both columns */
+    margin-top: 15px;
+}
+
+.login-prompt {
+    margin-top: 25px;
+    font-size: 1em;
+}
+
+.login-prompt a {
+    color: #007bff;
+    font-weight: 600;
+}
+
+/* Responsive adjustment for small screens */
+@media (max-width: 500px) {
+    .registration-form {
+        /* On small screens, stack all fields in one column */
+        grid-template-columns: 1fr; 
+    }
+    
+    .form-section {
+        padding: 30px 15px;
+    }
+}
+/* --- OTP/EMAIL VERIFICATION STYLES --- */
+
+.email-input-group,
+.otp-input-group {
+    display: flex;
+    gap: 10px; /* Space between input and button */
+    width: 100%;
+}
+
+.email-input-group input,
+.otp-input-group input {
+    flex-grow: 1; /* Makes the input field take up available space */
+}
+
+.btn-otp {
+    padding: 12px 15px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 0.9em;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    white-space: nowrap; /* Prevents button text from wrapping */
+}
+
+.btn-otp:hover {
+    background-color: #0056b3;
+}
+
+.verify-btn {
+    background-color: #28a745; /* Green for verification */
+}
+
+.verify-btn:hover {
+    background-color: #1e7e34;
+}
+
+.btn-otp:disabled {
+    background-color: #6c757d;
+    cursor: not-allowed;
+}
+
+/* Style for status messages */
+.status-message {
+    font-size: 0.9em;
+    margin-top: 5px;
+    display: block;
+    min-height: 1.2em; /* Prevents layout shift */
+}
+
+/* Style for disabled submit button */
+#submitBtn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background-color: #007bff; /* Keeps base color but makes it look disabled */
+}
+/* --- LOGIN FORM SPECIFIC STYLES (Appended to styles.css) --- */
+
+.login-container {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px; /* Smaller max width for a cleaner login form */
+    text-align: center;
+}
+
+.login-container h2 {
+    color: #007bff;
+    font-size: 2em;
+    margin-bottom: 10px;
+}
+
+.login-container p {
+    margin-bottom: 30px;
+    color: #555;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.forgot-group {
+    text-align: right;
+    margin-top: -5px; /* Pull it slightly closer to the password field */
+}
+
+.forgot-group a {
+    color: #007bff;
+    font-size: 0.9em;
+    font-weight: 500;
+}
+
+.full-width-btn {
+    width: 100%; /* Ensures the button spans the container width */
+    margin-top: 10px;
+}
+
+.register-prompt {
+    margin-top: 25px;
+    font-size: 1em;
+}
+
+.register-prompt a {
+    color: #007bff;
+    font-weight: 600;
+}
+
+/* Ensure the form-group styles from the registration page still apply */
+.login-container .form-group {
+    /* Override grid layout if present in the main form-group style */
+    display: flex; 
+    flex-direction: column;
+    text-align: left;
+}
+
+.hero-section {
+  background-image: url("bg_img.jpg");
+  background-size: cover;       /* makes it fill the area */
+  background-position: center;  /* centers it nicely */
+  background-repeat: no-repeat;
+  height: 100vh;                /* full screen height */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.hero-section {
+  background-image: url("bg_img.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  animation: fadeInBg 2s ease-in forwards;
+}
+
+@keyframes fadeInBg {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+/* Animation for each word in the heading */
+.word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 1s ease-out forwards;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.word:nth-child(3) {
+  animation: fadeUp 1s ease-out forwards, glow 2s ease-in-out infinite alternate 1s;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 5px #00b7ff, 0 0 10px #00b7ff; }
+  to { text-shadow: 0 0 10px #00b7ff, 0 0 20px #00b7ff; }
+}
+
+/* Animate heading words */
+.word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 1s ease-out forwards;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Drop-down effect for paragraph text */
+.drop-text {
+  opacity: 0;
+  transform: translateY(-20px);
+  animation: dropDown 1s ease-out forwards;
+  animation-delay: 1.2s; /* waits until heading finishes */
+}
+
+@keyframes dropDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+
+/* Specific button styling for Logout in the header */
+.site-header .main-nav .logout-btn {
+    background-color: #dc3545;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 5px;
+    margin-left: 30px;
+}
+.site-header .main-nav .logout-btn:hover {
+    background-color: #c82333;
+}
+
+/* Media Query for responsiveness */
+@media (max-width: 768px) {
+    .dashboard-metrics {
+        flex-direction: column;
+    }
+    .metric-card {
+        min-width: 100%;
+    }
+}
+/* Smooth trailing dots */
+.trail-dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background-color: #000000; /* Teal */
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Burst dots (on click) */
+.burst-dot {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background-color: #000000; /* Pink for burst */
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+/* --- UPDATE PROFILE PAGE STYLES --- */
+
+/* Reuses .form-section and basic input styles */
+
+.profile-container {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 800px; /* Wider container for more content */
+}
+
+.profile-form {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.form-section-group {
+    border: 1px solid #e0e0e0;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Two columns inside each fieldset */
+    gap: 20px;
+}
+
+.form-section-group legend {
+    font-size: 1.4em;
+    font-weight: 600;
+    color: #007bff;
+    padding: 0 10px;
+}
+
+/* --- PROFILE PICTURE AND FORM STYLES REFINEMENT --- */
+
+/* Standardized container for profile picture area */
+.profile-picture-upload {
+    grid-column: 1 / -1; /* Spans both columns */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-bottom: 30px; /* Increased padding */
+    margin-bottom: 5px; /* Added margin for separation */
+    border-bottom: 1px solid #f0f0f0; /* Softer border color */
+}
+
+/* Area containing the image and button */
+.profile-pic-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px; /* Slightly increased space */
+}
+
+/* Profile Image Styling */
+#currentProfilePic {
+    width: 130px; /* Slightly larger image */
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #007bff; /* Thicker, primary blue border */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2); /* More pronounced shadow */
+    cursor: pointer;
+    transition: all 0.3s ease; /* Transition 'all' for smoother effects */
+}
+
+#currentProfilePic:hover {
+    transform: scale(1.05); /* Slightly bigger hover effect */
+    border-color: #0056b3; /* Darker border on hover */
+}
+
+/* 'Change Picture' Button Styling */
+.btn-change-pic {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 24px; /* Slightly larger padding */
+    border-radius: 25px; /* More rounded button */
+    font-size: 1em; /* Slightly larger font */
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    display: inline-block;
+    letter-spacing: 0.5px; /* Subtle spacing for professionalism */
+}
+
+.btn-change-pic:hover {
+    background-color: #0056b3;
+    box-shadow: 0 4px 8px rgba(0, 123, 255, 0.3); /* Clearer hover shadow */
+}
+
+/* General Form Element Adjustments */
+
+/* Ensure full-width items span all grid columns */
+.form-section-group .full-width {
+    grid-column: 1 / -1; 
+}
+
+/* Save Button Styling */
+.save-btn {
+    /* Inherits general .btn-login styles but overrides color */
+    background-color: #28a745; /* Green for "Save" */
+    border-color: #28a745;
+    font-size: 1.1em;
+    padding: 15px 30px;
+    letter-spacing: 1px;
+}
+
+.save-btn:hover {
+    background-color: #1e7e34;
+    border-color: #1e7e34;
+    transform: translateY(-2px); /* Matches existing button hover effect */
+}
+
+/* Responsive adjustment for small screens */
+@media (max-width: 650px) {
+    .form-section-group {
+        grid-template-columns: 1fr; 
+    }
+    
+    .profile-picture-upload {
+        /* Keep as a centered block container */
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+}
+
+/* ======== SETTINGS PAGE ======== */
+.settings-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin-top: 20px;
+}
+
+.settings-card {
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.settings-card h2 {
+  font-size: 18px;
+  color: #0b4c61;
+  margin-bottom: 15px;
+  border-bottom: 2px solid #e9f2f5;
+  padding-bottom: 6px;
+}
+
+.settings-card form .form-group {
+  margin-bottom: 15px;
+}
+
+.settings-card form label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 600;
+  color: #333;
+}
+
+.settings-card form input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.settings-card form input:focus {
+  border-color: #0b4c61;
+}
+
+.save-btn {
+  background-color: #0b4c61;
+  color: white;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.save-btn:hover {
+  background-color: #106b86;
+}
+
+.toggle-group label {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+  gap: 10px;
+  font-weight: 500;
+}
+
+.toggle-group input[type="checkbox"] {
+  transform: scale(1.2);
+}
+
+@media (max-width: 900px) {
+  .settings-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+/*Analyzer*/
+/* --- ANALYZER PAGE SPECIFIC STYLES --- */
+
+/* Base Analyzer Body & Container */
+.analyzer-page {
+    background-color: #1a1a1a; /* Dark background */
+    color: #e0e0e0; /* Light text for contrast */
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Align items to the top for scrollable content */
+    padding: 20px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.analyzer-container {
+    width: 100%;
+    max-width: 800px; /* Max width for the analyzer content */
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Spacing between cards and sections */
+}
+
+/* Header */
+.analyzer-header {
+    background-color: #2a2a2a;
+    padding: 20px 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+}
+
+.analyzer-header .logo-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.analyzer-header .icon {
+    font-size: 2.2em; /* Adjust icon size */
+    line-height: 1;
+}
+
+.analyzer-header h1 {
+    font-size: 1.8em;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* Card Styling */
+.analyzer-card {
+    background-color: #2a2a2a;
+    padding: 25px 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    border: 1px solid #3a3a3a;
+}
+
+.analyzer-card .card-title {
+    font-size: 1.4em;
+    font-weight: 600;
+    color: #f0f0f0;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #3a3a3a;
+}
+
+/* Form Groups & Labels */
+.analyzer-main .form-group {
+    margin-bottom: 20px;
+}
+
+.analyzer-main .form-group label {
+    display: block;
+    font-weight: 500;
+    color: #c0c0c0;
+    margin-bottom: 8px;
+    font-size: 0.9em;
+}
+
+/* Text Inputs & Selects */
+.analyzer-main input[type="number"],
+.analyzer-main input[type="text"],
+.analyzer-main select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #4a4a4a;
+    border-radius: 8px;
+    background-color: #3a3a3a;
+    color: #e0e0e0;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1em;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.analyzer-main input[type="number"]:focus,
+.analyzer-main input[type="text"]:focus,
+.analyzer-main select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+    outline: none;
+    background-color: #303030;
+}
+
+/* Placeholder styling */
+.analyzer-main input::placeholder {
+    color: #888;
+}
+
+/* Radio Button Group */
+.analyzer-main .radio-group {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap; /* Allow wrapping on smaller screens */
+}
+
+.analyzer-main .radio-group input[type="radio"] {
+    position: absolute; /* Hide actual radio button */
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.analyzer-main .radio-group label {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: #4a4a4a;
+    border: 1px solid #5a5a5a;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.95em;
+    font-weight: 500;
+    color: #e0e0e0;
+    transition: background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
+    margin-bottom: 0; /* Override form-group label margin */
+}
+
+.analyzer-main .radio-group input[type="radio"]:checked + label {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+    box-shadow: 0 2px 8px rgba(0, 123, 255, 0.3);
+}
+
+.analyzer-main .radio-group label:hover:not(.analyzer-main .radio-group input[type="radio"]:checked + label) {
+    background-color: #5a5a5a;
+    border-color: var(--primary-color);
+}
+
+/* Action Buttons */
+.action-button {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s, box-shadow 0.3s;
+    letter-spacing: 0.5px;
+    text-align: center;
+}
+
+.primary-button {
+    background-color: var(--primary-color);
+    color: white;
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+}
+
+.primary-button:hover {
+    background-color: var(--secondary-color);
+    box-shadow: 0 6px 15px rgba(0, 123, 255, 0.4);
+}
+
+.secondary-button {
+    background-color: #4a4a4a;
+    color: #e0e0e0;
+    border: 1px solid #5a5a5a;
+}
+
+.secondary-button:hover {
+    background-color: #5a5a5a;
+    border-color: #6a6a6a;
+}
+
+.action-button:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Result Display Areas */
+.result-display {
+    background-color: #3a3a3a;
+    border: 1px solid #4a4a4a;
+    border-radius: 8px;
+    padding: 15px;
+    min-height: 50px; /* Ensure visible even when empty */
+    display: flex;
+    align-items: center;
+    font-size: 1.1em;
+    color: #e0e0e0;
+}
+
+.result-card #prediction-result-text {
+    font-weight: 600;
+    color: #8cceff; /* A subtle blue for results */
+}
+
+.full-report-card .result-display pre {
+    white-space: pre-wrap; /* Preserve formatting but wrap long lines */
+    font-family: 'Poppins', sans-serif; /* Keep consistent font */
+    font-size: 0.9em;
+    line-height: 1.8;
+    color: #c0c0c0;
+    margin: 0;
+}
+
+/* Footer */
+.analyzer-footer {
+    width: 100%;
+    text-align: center;
+    padding: 20px 0;
+    color: #888;
+    font-size: 0.8em;
+    margin-top: 30px;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 600px) {
+    .analyzer-page {
+        padding: 10px;
+    }
+
+    .analyzer-header {
+        padding: 15px 20px;
+    }
+
+    .analyzer-header h1 {
+        font-size: 1.5em;
+    }
+
+    .analyzer-header .icon {
+        font-size: 1.8em;
+    }
+
+    .analyzer-card {
+        padding: 20px;
+    }
+
+    .analyzer-card .card-title {
+        font-size: 1.2em;
+        margin-bottom: 15px;
+    }
+
+    .analyzer-main .form-group label {
+        font-size: 0.85em;
+    }
+
+    .analyzer-main input[type="number"],
+    .analyzer-main input[type="text"],
+    .analyzer-main select {
+        padding: 10px 12px;
+        font-size: 0.95em;
+    }
+
+    .analyzer-main .radio-group label {
+        padding: 8px 15px;
+        font-size: 0.9em;
+    }
+
+    .action-button {
+        padding: 12px;
+        font-size: 1em;
+    }
+
+    .result-display {
+        padding: 12px;
+        font-size: 1em;
+        min-height: 40px;
+    }
+
+    .full-report-card .result-display pre {
+        font-size: 0.85em;
+    }
+}

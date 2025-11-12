@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthcare Bill Upload | Vital Link</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e3f2fd 0%, #f5fbff 100%);
+            color: #0d47a1;
+            min-height: 100vh;
+            padding-top: 80px;
+        }
+
+        /* --- Site Header & Navigation --- */
+        .site-header {
+            background-color: #0d47a1;
+            box-shadow: 0 2px 4px rgba(13, 71, 161, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+        }
+        
+        .logo img { 
+            height: 45px; 
+            width: auto;
+            object-fit: contain;
+        }
+        
+        .main-nav { 
+            display: flex; 
+            gap: 20px; 
+        }
+        
+        .main-nav a {
+            color: white;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+        
+        .main-nav a:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        .logout-btn {
+            background-color: #64b5f6;
+            color: white !important;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+        
+        .logout-btn:hover { 
+            background-color: #0a3a8a;
+            transform: translateY(-2px);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(13, 71, 161, 0.1);
+            overflow: hidden;
+            animation: fadeIn 0.8s ease-out;
+            margin: 30px auto;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        header {
+            background: #0d47a1;
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .logo-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .logo-header i {
+            font-size: 2.5rem;
+            color: #64b5f6;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            animation: slideInFromTop 0.8s ease-out;
+        }
+
+        @keyframes slideInFromTop {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            animation: slideInFromTop 1s ease-out;
+        }
+
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 30px;
+        }
+
+        .upload-section {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+            animation: slideInFromLeft 0.8s ease-out;
+        }
+
+        @keyframes slideInFromLeft {
+            from { transform: translateX(-50px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .preview-section {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+            animation: slideInFromRight 0.8s ease-out;
+        }
+
+        @keyframes slideInFromRight {
+            from { transform: translateX(50px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #0d47a1;
+            border-bottom: 2px solid #0d47a1;
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            font-size: 1.8rem;
+        }
+
+        .upload-area {
+            border: 3px dashed #0d47a1;
+            border-radius: 15px;
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+            background: rgba(13, 71, 161, 0.05);
+        }
+
+        .upload-area:hover {
+            background: rgba(13, 71, 161, 0.1);
+            transform: scale(1.02);
+        }
+
+        .upload-area i {
+            font-size: 4rem;
+            color: #0d47a1;
+            margin-bottom: 15px;
+        }
+
+        .upload-area h3 {
+            color: #0d47a1;
+            margin-bottom: 10px;
+        }
+
+        .upload-area p {
+            color: #0d47a1;
+            margin-bottom: 20px;
+        }
+
+        .upload-btn {
+            background: #0d47a1;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(13, 71, 161, 0.4);
+        }
+
+        .upload-btn:hover {
+            background: #64b5f6;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(13, 71, 161, 0.6);
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #0d47a1;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e3f2fd;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background-color: #f5fbff;
+        }
+
+        .form-control:focus {
+            border-color: #64b5f6;
+            box-shadow: 0 0 0 3px rgba(100, 181, 246, 0.2);
+            outline: none;
+            background-color: white;
+        }
+
+        .preview-container {
+            border: 2px solid #e3f2fd;
+            border-radius: 15px;
+            padding: 20px;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #f9f9f9;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .preview-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: #64b5f6;
+        }
+
+        .preview-container.has-image {
+            background: white;
+            border-color: #0d47a1;
+        }
+
+        .preview-placeholder {
+            text-align: center;
+            color: #0d47a1;
+        }
+
+        .preview-placeholder i {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            color: #64b5f6;
+        }
+
+        .preview-image {
+            max-width: 100%;
+            max-height: 400px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            animation: zoomIn 0.5s ease-out;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .image-info {
+            margin-top: 20px;
+            text-align: center;
+            width: 100%;
+        }
+
+        .image-name {
+            font-weight: 600;
+            color: #0d47a1;
+            margin-bottom: 5px;
+        }
+
+        .image-size {
+            color: #0d47a1;
+            font-size: 0.9rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .save-btn {
+            background: #00b09b;
+            color: white;
+        }
+
+        .delete-btn {
+            background: #ff416c;
+            color: white;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .recent-uploads {
+            margin-top: 30px;
+            padding: 20px;
+            background: #e3f2fd;
+            border-radius: 15px;
+            animation: fadeIn 1.2s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .recent-uploads::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: #64b5f6;
+        }
+
+        .recent-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #0d47a1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .upload-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .upload-item {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(13, 71, 161, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            animation: fadeIn 0.5s ease-out;
+            border: 1px solid #e3f2fd;
+        }
+
+        .upload-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(13, 71, 161, 0.15);
+        }
+
+        .upload-item img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #e3f2fd;
+        }
+
+        .upload-item-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #0d47a1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 5px;
+        }
+
+        .upload-item-details {
+            font-size: 0.8rem;
+            color: #0d47a1;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 30px;
+            color: #0d47a1;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #64b5f6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #e3f2fd;
+            color: #0d47a1;
+            font-size: 0.9rem;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #00b09b;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1000;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .main-nav { 
+                display: none; 
+            }
+            
+            .content {
+                flex-direction: column;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .upload-list {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Site Header with Navigation -->
+    <header class="site-header">
+        <div class="logo">
+            <img src="vital-link-logo.png" alt="Vital Link Logo">
+        </div>
+        <nav class="main-nav">
+            <a href="patient-dashboard.html">Dashboard</a>
+            <a href="billing.html">Bills</a>
+            <a href="index.html" class="logout-btn">Log Out</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="content">
+            <div class="upload-section">
+                <h2 class="section-title"><i class="fas fa-file-medical"></i> Upload Medical Bill</h2>
+                
+                <div class="upload-area" id="uploadArea">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h3>Drag & Drop Your Medical Bill</h3>
+                    <p>Supported formats: JPG, PNG, PDF</p>
+                    <button class="upload-btn" id="browseBtn">
+                        <i class="fas fa-folder-open"></i> Browse Files
+                    </button>
+                    <input type="file" id="fileInput" class="file-input" accept="image/*,.pdf">
+                </div>
+                
+                <div class="form-group">
+                    <label for="billName"><i class="fas fa-tag"></i> Bill Name</label>
+                    <input type="text" id="billName" class="form-control" placeholder="Enter bill name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="billAmount"><i class="fas fa-dollar-sign"></i> Amount</label>
+                    <input type="number" id="billAmount" class="form-control" placeholder="Enter bill amount">
+                </div>
+                
+                <div class="form-group">
+                    <label for="billDate"><i class="fas fa-calendar-alt"></i> Date</label>
+                    <input type="date" id="billDate" class="form-control">
+                </div>
+                
+                <div class="form-group">
+                    <label for="billCategory"><i class="fas fa-list"></i> Category</label>
+                    <select id="billCategory" class="form-control">
+                        <option value="">Select a category</option>
+                        <option value="consultation">Doctor Consultation</option>
+                        <option value="medication">Medication</option>
+                        <option value="lab">Lab Tests</option>
+                        <option value="surgery">Surgery</option>
+                        <option value="hospital">Hospital Stay</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="preview-section">
+                <h2 class="section-title"><i class="fas fa-eye"></i> Preview</h2>
+                
+                <div class="preview-container" id="previewContainer">
+                    <div class="preview-placeholder" id="previewPlaceholder">
+                        <i class="fas fa-file-medical-alt"></i>
+                        <p>Your bill preview will appear here</p>
+                    </div>
+                    <img id="previewImage" class="preview-image" style="display: none;">
+                    
+                    <div class="image-info" id="imageInfo" style="display: none;">
+                        <div class="image-name" id="imageName">bill.jpg</div>
+                        <div class="image-size" id="imageSize">0 KB</div>
+                    </div>
+                    
+                    <div class="action-buttons" id="actionButtons" style="display: none;">
+                        <button class="action-btn save-btn" id="saveBtn">
+                            <i class="fas fa-save"></i> Save Bill
+                        </button>
+                        <button class="action-btn delete-btn" id="deleteBtn">
+                            <i class="fas fa-trash"></i> Delete
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="recent-uploads">
+                    <h3 class="recent-title"><i class="fas fa-history"></i> Recent Medical Bills</h3>
+                    <div class="upload-list" id="uploadList">
+                        <!-- Recent uploads will be dynamically added here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>&copy; 2023 Vital Link Healthcare. All rights reserved. | HIPAA Compliant & Secure Storage</p>
+        </footer>
+    </div>
+
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Bill saved successfully!</span>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const fileInput = document.getElementById('fileInput');
+            const browseBtn = document.getElementById('browseBtn');
+            const uploadArea = document.getElementById('uploadArea');
+            const previewContainer = document.getElementById('previewContainer');
+            const previewPlaceholder = document.getElementById('previewPlaceholder');
+            const previewImage = document.getElementById('previewImage');
+            const imageInfo = document.getElementById('imageInfo');
+            const imageName = document.getElementById('imageName');
+            const imageSize = document.getElementById('imageSize');
+            const actionButtons = document.getElementById('actionButtons');
+            const deleteBtn = document.getElementById('deleteBtn');
+            const saveBtn = document.getElementById('saveBtn');
+            const billName = document.getElementById('billName');
+            const billAmount = document.getElementById('billAmount');
+            const billDate = document.getElementById('billDate');
+            const billCategory = document.getElementById('billCategory');
+            const uploadList = document.getElementById('uploadList');
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            let currentFile = null;
+            
+            // Initialize with today's date
+            const today = new Date().toISOString().split('T')[0];
+            billDate.value = today;
+            
+            // Load recent uploads from localStorage
+            loadRecentUploads();
+            
+            // Open file browser when upload area is clicked
+            browseBtn.addEventListener('click', function() {
+                fileInput.click();
+            });
+            
+            uploadArea.addEventListener('click', function() {
+                fileInput.click();
+            });
+            
+            // Handle file selection
+            fileInput.addEventListener('change', function(e) {
+                if (e.target.files.length > 0) {
+                    currentFile = e.target.files[0];
+                    
+                    // Update bill name with file name (without extension)
+                    if (billName.value === '') {
+                        const fileName = currentFile.name.split('.').slice(0, -1).join('.');
+                        billName.value = fileName;
+                    }
+                    
+                    // Display preview for images
+                    if (currentFile.type.startsWith('image/')) {
+                        const reader = new FileReader();
+                        reader.onload = function(event) {
+                            previewImage.src = event.target.result;
+                            previewImage.style.display = 'block';
+                            previewPlaceholder.style.display = 'none';
+                            imageInfo.style.display = 'block';
+                            actionButtons.style.display = 'flex';
+                            previewContainer.classList.add('has-image');
+                            
+                            // Update file info
+                            imageName.textContent = currentFile.name;
+                            imageSize.textContent = formatFileSize(currentFile.size);
+                        };
+                        reader.readAsDataURL(currentFile);
+                    } else {
+                        // For PDFs, show a placeholder
+                        previewImage.style.display = 'none';
+                        previewPlaceholder.innerHTML = `
+                            <i class="fas fa-file-pdf" style="color: #e74c3c;"></i>
+                            <h3>PDF Document</h3>
+                            <p>${currentFile.name}</p>
+                        `;
+                        previewPlaceholder.style.display = 'block';
+                        imageInfo.style.display = 'block';
+                        actionButtons.style.display = 'flex';
+                        previewContainer.classList.add('has-image');
+                        
+                        // Update file info
+                        imageName.textContent = currentFile.name;
+                        imageSize.textContent = formatFileSize(currentFile.size);
+                    }
+                }
+            });
+            
+            // Handle drag and drop
+            uploadArea.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                uploadArea.style.background = 'rgba(13, 71, 161, 0.15)';
+                uploadArea.style.borderColor = '#64b5f6';
+            });
+            
+            uploadArea.addEventListener('dragleave', function() {
+                uploadArea.style.background = 'rgba(13, 71, 161, 0.05)';
+                uploadArea.style.borderColor = '#0d47a1';
+            });
+            
+            uploadArea.addEventListener('drop', function(e) {
+                e.preventDefault();
+                uploadArea.style.background = 'rgba(13, 71, 161, 0.05)';
+                uploadArea.style.borderColor = '#0d47a1';
+                
+                if (e.dataTransfer.files.length > 0) {
+                    fileInput.files = e.dataTransfer.files;
+                    const event = new Event('change');
+                    fileInput.dispatchEvent(event);
+                }
+            });
+            
+            // Handle delete button
+            deleteBtn.addEventListener('click', function() {
+                resetForm();
+            });
+            
+            // Handle save button
+            saveBtn.addEventListener('click', function() {
+                if (!currentFile) {
+                    showToast('Please select a file first', 'error');
+                    return;
+                }
+                
+                if (!billName.value) {
+                    showToast('Please enter a bill name', 'error');
+                    return;
+                }
+                
+                // Create bill object
+                const bill = {
+                    id: Date.now(),
+                    name: billName.value,
+                    amount: billAmount.value,
+                    date: billDate.value,
+                    category: billCategory.value,
+                    fileName: currentFile.name,
+                    fileSize: currentFile.size,
+                    fileType: currentFile.type,
+                    uploadDate: new Date().toISOString()
+                };
+                
+                // For images, store the data URL
+                if (currentFile.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        bill.fileData = event.target.result;
+                        saveBill(bill);
+                    };
+                    reader.readAsDataURL(currentFile);
+                } else {
+                    // For PDFs, we can't store the content in this demo
+                    // In a real app, you would upload to a server
+                    bill.fileData = 'pdf-placeholder';
+                    saveBill(bill);
+                }
+            });
+            
+            // Save bill to localStorage and update UI
+            function saveBill(bill) {
+                // Get existing bills from localStorage
+                let bills = JSON.parse(localStorage.getItem('healthcareBills')) || [];
+                
+                // Add new bill
+                bills.unshift(bill);
+                
+                // Save back to localStorage (limit to 10 bills for demo)
+                if (bills.length > 10) {
+                    bills = bills.slice(0, 10);
+                }
+                localStorage.setItem('healthcareBills', JSON.stringify(bills));
+                
+                // Update UI
+                loadRecentUploads();
+                
+                // Show success message
+                showToast('Medical bill saved successfully!');
+                
+                // Reset form
+                resetForm();
+            }
+            
+            // Load recent uploads from localStorage
+            function loadRecentUploads() {
+                const bills = JSON.parse(localStorage.getItem('healthcareBills')) || [];
+                
+                if (bills.length === 0) {
+                    uploadList.innerHTML = `
+                        <div class="empty-state">
+                            <i class="fas fa-file-medical"></i>
+                            <p>No bills uploaded yet</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                uploadList.innerHTML = bills.map(bill => `
+                    <div class="upload-item" data-id="${bill.id}">
+                        ${bill.fileType.startsWith('image/') ? 
+                            `<img src="${bill.fileData}" alt="${bill.name}">` : 
+                            `<div style="height: 120px; display: flex; align-items: center; justify-content: center; background: #f8f9fa; border-radius: 8px; margin-bottom: 10px;">
+                                <i class="fas fa-file-pdf" style="font-size: 3rem; color: #e74c3c;"></i>
+                            </div>`
+                        }
+                        <div class="upload-item-name">${bill.name}</div>
+                        <div class="upload-item-details">
+                            <span>${bill.category}</span>
+                            <span>$${bill.amount || '0'}</span>
+                        </div>
+                        <div class="upload-item-details">
+                            <span>${formatDate(bill.date)}</span>
+                            <span>${formatFileSize(bill.fileSize)}</span>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            // Reset the form
+            function resetForm() {
+                previewImage.style.display = 'none';
+                imageInfo.style.display = 'none';
+                actionButtons.style.display = 'none';
+                previewPlaceholder.innerHTML = `
+                    <i class="fas fa-file-medical-alt"></i>
+                    <p>Your bill preview will appear here</p>
+                `;
+                previewPlaceholder.style.display = 'block';
+                previewContainer.classList.remove('has-image');
+                fileInput.value = '';
+                billName.value = '';
+                billAmount.value = '';
+                billDate.value = today;
+                billCategory.value = '';
+                currentFile = null;
+            }
+            
+            // Show toast notification
+            function showToast(message, type = 'success') {
+                toastMessage.textContent = message;
+                
+                if (type === 'error') {
+                    toast.style.background = '#ff416c';
+                } else {
+                    toast.style.background = '#00b09b';
+                }
+                
+                toast.classList.add('show');
+                
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3000);
+            }
+            
+            // Format file size
+            function formatFileSize(bytes) {
+                if (bytes === 0) return '0 Bytes';
+                const k = 1024;
+                const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+                const i = Math.floor(Math.log(bytes) / Math.log(k));
+                return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+            }
+            
+            // Format date for display
+            function formatDate(dateString) {
+                const options = { year: 'numeric', month: 'short', day: 'numeric' };
+                return new Date(dateString).toLocaleDateString(undefined, options);
+            }
+        });
+    </script>
+</body>
+</html>

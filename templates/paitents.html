@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Patients | Vital Link</title>
+
+  <!-- Fonts & Styles -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+
+<body class="doctor-dashboard">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <img src="{{ url_for('static', filename='vital-link-logo.png') }}" alt="Vital Link Logo" class="sidebar-logo">
+      <h2>Vital Link</h2>
+    </div>
+
+    <ul class="sidebar-menu">
+      <li><a href="{{ url_for('doctor_dashboard') }}"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a></li>
+      <li><a href="{{ url_for('patients') }}" class="active"><i class="fas fa-user-injured"></i><span>Patients</span></a></li>
+      <li><a href="{{ url_for('appointments') }}"><i class="fas fa-calendar-check"></i><span>Appointments</span></a></li>
+      <li><a href="{{ url_for('reports') }}"><i class="fas fa-file-medical"></i><span>Reports</span></a></li>
+      <li><a href="{{ url_for('settings') }}"><i class="fas fa-cog"></i><span>Settings</span></a></li>
+      <li><a href="{{ url_for('logout') }}"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a></li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <header class="dashboard-header">
+      <h1>All Patients</h1>
+      <div class="doctor-info">
+        <img src="{{ url_for('static', filename='doctor-profile.jpg') }}" alt="Doctor Profile" class="doctor-avatar">
+        <span>{{ doctor_name }}</span>
+      </div>
+    </header>
+
+    <!-- Search Bar -->
+    <div class="search-bar">
+      <input type="text" placeholder="Search patient by name..." id="searchInput">
+      <button id="searchBtn">Search</button>
+    </div>
+
+    <!-- Patients Table -->
+    <section class="patients-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Patient ID</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Gender</th>
+            <th>Last Visit</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="patientTableBody">
+          {% for patient in patients %}
+          <tr>
+            <td>#{{ patient.id }}</td>
+            <td>{{ patient.name }}</td>
+            <td>{{ patient.age }}</td>
+            <td>{{ patient.gender }}</td>
+            <td>{{ patient.last_visit }}</td>
+            <td>
+              <span class="status 
+                {% if patient.status == 'Stable' %}completed
+                {% elif patient.status == 'Needs Follow-up' %}pending
+                {% else %}upcoming{% endif %}">
+                {{ patient.status }}
+              </span>
+            </td>
+            <td>
+              <a href="{{ url_for('view_patient', patient_id=patient.id) }}" class="view-btn">View</a>
+              <form action="{{ url_for('delete_patient', patient_id=patient.id) }}" method="POST" style="display:inline;">
+                <button type="submit" class="delete-btn" onclick="return confirm('Delete this patient?')">Delete</button>
+              </form>
+            </td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="7">No patients found.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+
+    <footer class="dashboard-footer">
+      <p>&copy; 2025 Vital Link. All Rights Reserved.</p>
+    </footer>
+  </div>
+
+  <!-- Font Awesome -->
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+  <!-- Search Script -->
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const rows = document.querySelectorAll('#patientTableBody tr');
+
+    searchInput.addEventListener('keyup', () => {
+      const term = searchInput.value.toLowerCase();
+      rows.forEach(row => {
+        const name = row.children[1]?.textContent.toLowerCase();
+        row.style.display = name && name.includes(term) ? '' : 'none';
+      });
+    });
+  </script>
+
+</body>
+</html>

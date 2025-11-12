@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medical Records | Vital Link</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/medical_records.css') }}">
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #f6f9fc;
+      margin: 0;
+      padding: 0;
+    }
+
+    .navbar {
+      background-color: #007bff;
+      color: white;
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .navbar h1 {
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 8px 16px;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+
+    .navbar a:hover {
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #007bff;
+      margin-bottom: 20px;
+    }
+
+    .upload-section {
+      border: 2px dashed #007bff;
+      border-radius: 12px;
+      padding: 40px;
+      text-align: center;
+      background: #f9fcff;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .upload-section:hover {
+      background: #e8f1ff;
+    }
+
+    .upload-section input {
+      display: none;
+    }
+
+    .upload-section label {
+      font-size: 16px;
+      color: #007bff;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .upload-btn {
+      display: block;
+      margin: 20px auto 0;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 25px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .upload-btn:hover {
+      background: #0056b3;
+    }
+
+    .records-list {
+      margin-top: 40px;
+    }
+
+    .records-list h3 {
+      color: #007bff;
+      margin-bottom: 15px;
+      border-left: 4px solid #007bff;
+      padding-left: 10px;
+    }
+
+    .record-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f4f8ff;
+      padding: 15px 20px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      transition: 0.3s ease;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    .record-card:hover {
+      background: #e8f1ff;
+      transform: scale(1.01);
+    }
+
+    .record-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .record-info strong {
+      font-size: 15px;
+      color: #333;
+    }
+
+    .record-info span {
+      font-size: 13px;
+      color: #666;
+    }
+
+    .record-actions button {
+      background: #007bff;
+      border: none;
+      color: white;
+      border-radius: 6px;
+      padding: 7px 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .record-actions button:hover {
+      background: #0056b3;
+    }
+
+    .no-records {
+      text-align: center;
+      color: #888;
+      font-size: 15px;
+      margin-top: 15px;
+    }
+
+    .flash {
+      text-align: center;
+      background: #e9f7ef;
+      color: #28a745;
+      padding: 10px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+
+    .flash.error {
+      background: #fdecea;
+      color: #e74c3c;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="navbar">
+    <h1>🩺 Vital Link | Medical Records</h1>
+    <a href="{{ url_for('profile') }}">← Back to Dashboard</a>
+  </div>
+
+  <div class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <h2>Upload Your Medical Documents</h2>
+
+    <form action="{{ url_for('medical_records') }}" method="POST" enctype="multipart/form-data">
+      <div class="upload-section">
+        <label>
+          📄 Click here or drop files to upload
+          <input type="file" name="files" multiple accept=".pdf,.jpg,.jpeg,.png">
+        </label>
+      </div>
+      <button type="submit" class="upload-btn">Upload Files</button>
+    </form>
+
+    <div class="records-list">
+      <h3>Uploaded Medical Files</h3>
+      {% if records %}
+        {% for record in records %}
+          <div class="record-card">
+            <div class="record-info">
+              <strong>{{ record.filename }}</strong>
+              <span>Type: {{ record.filetype }} | Uploaded: {{ record.uploaded_at }}</span>
+            </div>
+            <div class="record-actions">
+              <a href="{{ record.filepath }}" target="_blank">
+                <button>View</button>
+              </a>
+            </div>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p class="no-records">No medical records uploaded yet.</p>
+      {% endif %}
+    </div>
+  </div>
+
+</body>
+</html>

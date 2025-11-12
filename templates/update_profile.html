@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Profile - Vital Link</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="logo">
+        <img src="{{ url_for('static', filename='vital-link-logo.png') }}" alt="Vital Link Logo">
+    </div>
+    <nav class="main-nav">
+        <a href="#">Dashboard</a>
+        <a href="#">Appointments</a>
+        <a href="#">Billing</a>
+        <a href="#">Messages</a>
+        <a href="{{ url_for('logout') }}" class="logout-btn">Log Out</a>
+    </nav>
+</header>
+
+<main class="form-section">
+    <div class="profile-container">
+        <h2>Update My Profile</h2>
+        <p>Review and update your personal information, contacts, and medical details.</p>
+
+        <form action="{{ url_for('update_profile') }}" method="POST" enctype="multipart/form-data" class="profile-form">
+
+            <fieldset class="form-section-group">
+                <legend>Profile & Contact Details</legend>
+
+                <div class="profile-picture-upload full-width">
+                    <div class="profile-pic-area">
+                        <img src="{{ patient['profile_pic'] if patient and patient['profile_pic'] else url_for('static', filename='placeholder-profile.png') }}" 
+                             alt="Current Profile Picture" id="currentProfilePic">
+                        <label for="profilePic" class="btn-change-pic">Change Picture</label>
+                        <input type="file" id="profilePic" name="profilePic" accept="image/*" style="display:none;">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" value="{{ user['phone'] or '' }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" value="{{ user['email'] or '' }}" required>
+                </div>
+            </fieldset>
+
+            <fieldset class="form-section-group">
+                <legend>Emergency Contact</legend>
+
+                <div class="form-group">
+                    <label for="emergencyName">Contact Name</label>
+                    <input type="text" id="emergencyName" name="emergencyName" 
+                           value="{{ patient['emergency_name'] if patient else '' }}">
+                </div>
+
+                <div class="form-group">
+                    <label for="emergencyPhone">Contact Number</label>
+                    <input type="tel" id="emergencyPhone" name="emergencyPhone" 
+                           value="{{ patient['emergency_phone'] if patient else '' }}">
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="emergencyRelationship">Relationship</label>
+                    <input type="text" id="emergencyRelationship" name="emergencyRelationship" 
+                           value="{{ patient['emergency_relationship'] if patient else '' }}">
+                </div>
+            </fieldset>
+
+            <fieldset class="form-section-group">
+                <legend>Medical Team & History</legend>
+
+                <div class="form-group">
+                    <label for="currentDoctor">Current Primary Care Doctor</label>
+                    <input type="text" id="currentDoctor" name="currentDoctor" 
+                           value="{{ patient['current_doctor'] if patient else '' }}">
+                </div>
+
+                <div class="form-group">
+                    <label for="recentVisitDate">Date of Last Visit</label>
+                    <input type="date" id="recentVisitDate" name="recentVisitDate" 
+                           value="{{ patient['recent_visit_date'] if patient else '' }}">
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="medicalHistory">Brief Medical History/Conditions</label>
+                    <textarea id="medicalHistory" name="medicalHistory" rows="5">{{ patient['medical_history'] if patient else '' }}</textarea>
+                </div>
+            </fieldset>
+
+            <button type="submit" class="btn btn-login full-width-btn save-btn">Save All Updates</button>
+        </form>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <p>&copy; 2025 Vital Link. All Rights Reserved. | Privacy Policy</p>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const profilePicInput = document.getElementById('profilePic');
+    const currentProfilePic = document.getElementById('currentProfilePic');
+
+    profilePicInput.addEventListener('change', event => {
+        const file = event.target.files[0];
+        if (file && file.type.startsWith('image/')) {
+            const reader = new FileReader();
+            reader.onload = e => { currentProfilePic.src = e.target.result; };
+            reader.readAsDataURL(file);
+        } else {
+            alert("Please select a valid image file.");
+            profilePicInput.value = '';
+        }
+    });
+
+    currentProfilePic.addEventListener('click', () => profilePicInput.click());
+});
+</script>
+
+</body>
+</html>

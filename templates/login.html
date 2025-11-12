@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient/Doctor Login - Vital Link</title>
+    <link rel="stylesheet" href="../static/styles.css"> 
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="logo">
+            <img src="../static/vital-link-logo.png" alt="Vital Link Logo" style="height: 40px;"> 
+        </div>
+        <nav class="main-nav">
+            <a href="index.html">Home</a>
+            <a href="/services">Services</a>
+            <a href="/about_us">About Us</a>
+            <a href="/contact">Contact</a>
+        </nav>
+    </header>
+
+    <main class="form-section">
+        <div class="login-container">
+            <h2>Portal Login</h2>
+            <p>Select your user type to access your account securely.</p>
+             {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <ul class="mb-4 space-y-2">
+                    {% for category, message in messages %}
+                        <li class="p-3 rounded-lg text-sm {% if category == 'error' %}bg-red-100 text-red-700{% elif category == 'success' %}bg-green-100 text-green-700{% else %}bg-blue-100 text-blue-700{% endif %}">
+                            {{ message }}
+                        </li>
+                    {% endfor %}
+                    </ul>
+                {% endif %}
+            {% endwith %}
+        
+
+            <form action="/login" method="POST" class="login-form">
+                
+                <div class="form-group">
+                    <label for="userType">I am a:</label>
+                    <select id="userType" name="userType" required>
+                        <option value="patient">Patient</option>
+                        <option value="doctor">Doctor</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="usernameEmail">Username or Email</label>
+                    <input 
+                        type="text" 
+                        id="usernameEmail" 
+                        name="usernameEmail" 
+                        placeholder="Enter username or email" 
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password" 
+                        placeholder="Enter password" 
+                        required
+                    >
+                </div>
+
+                <div class="forgot-group">
+                    <a href="#">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="btn btn-login full-width-btn">Log In</button>
+            </form>
+
+            <p class="register-prompt">
+                Don't have an account? 
+                <a href="/register">Register here</a>
+            </p>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2025 Vital Link. All Rights Reserved. | Privacy Policy</p>
+    </footer>
+
+    
+
+
+</body>
+</html>

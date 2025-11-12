@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us | Vital Link</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top left, #09203f, #1b1b2f);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .about-section {
+      text-align: center;
+      width: 90%;
+      max-width: 1200px;
+    }
+
+    .title {
+      font-size: 2.8rem;
+      color: #00e0ff;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: #b8c6db;
+      margin-bottom: 50px;
+    }
+
+    .subtitle span {
+      color: #00e0ff;
+      font-weight: 600;
+    }
+
+    .cards-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      justify-items: center;
+    }
+
+    .about-card {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 15px;
+      padding: 25px;
+      width: 100%;
+      max-width: 270px;
+      transition: 0.3s ease;
+      box-shadow: 0 0 10px rgba(0, 224, 255, 0.05);
+    }
+
+    .about-card:hover {
+      box-shadow: 0 0 25px rgba(0, 224, 255, 0.4);
+      transform: translateY(-5px);
+    }
+
+    .about-card h2 {
+      color: #00e0ff;
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .about-card p {
+      color: #c8d6e5;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .cta-btn {
+      margin-top: 40px;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 25px;
+      background: #00e0ff;
+      color: #000;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 15px rgba(0, 224, 255, 0.4);
+    }
+
+    .cta-btn:hover {
+      background: #00bcd4;
+      box-shadow: 0 0 25px rgba(0, 224, 255, 0.6);
+    }
+  </style>
+</head>
+<body>
+
+  <section class="about-section">
+    <h1 class="title">About Us</h1>
+    <p class="subtitle">Connecting health, technology, and people — that’s <span>Vital Link</span>.</p>
+
+    <div class="cards-container">
+      <div class="about-card">
+        <h2>Our Vision</h2>
+        <p>We believe in <strong>“Health Forever”</strong> — combining Predictions, Accessibility, and Comfort to create a world where well-being is always within reach.</p>
+      </div>
+
+      <div class="about-card">
+        <h2>Our Mission</h2>
+        <p>To make healthcare accessible at your fingertips — empowering patients through AI, doctors, and connected technologies.</p>
+      </div>
+
+      <div class="about-card">
+        <h2>Our Approach</h2>
+        <p>We bring together federated AI models, real-time monitoring, and secure collaboration to redefine modern healthcare.</p>
+      </div>
+
+      <div class="about-card">
+        <h2>Why Vital Link?</h2>
+        <p>Because your body deserves intelligent care — delivered safely, seamlessly, and personally through innovative digital health systems.</p>
+      </div>
+    </div>
+
+    <a href="services.html"><button class="cta-btn">Explore Our Services</button></a>
+  </section>
+
+</body>
+</html>

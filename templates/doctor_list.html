@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Vital Link | Our Doctors</title>
+
+  <!-- Same font as Services page -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; }
+    html,body { height: 100%; margin: 0; padding: 0; }
+
+    /* -------- match Services page background & typography -------- */
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      overflow-x: hidden;
+    }
+
+    /* header (same visual weight & animation as services) */
+    header {
+      text-align: center;
+      padding: 80px 20px;
+      animation: fadeInDown 1.2s ease;
+    }
+    header h1 {
+      font-size: 48px;
+      font-weight: 800;
+      color: #00e0ff; /* same teal-cyan from services */
+      margin: 0;
+      letter-spacing: 1px;
+    }
+    header p {
+      margin: 12px 0 0;
+      color: #dfeff4;
+      font-weight: 500;
+    }
+
+    /* container grid (spacing similar to services) */
+    .doctor-grid {
+      max-width: 1200px;
+      margin: 40px auto 80px;
+      padding: 0 40px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+      animation: fadeInUp 1.4s ease;
+    }
+
+    /* card design — match service cards: white card with aqua glow on hover */
+    .doctor-card {
+      background: rgba(255,255,255,0.06);
+      border-radius: 16px;
+      padding-bottom: 22px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+      transform: translateY(10px);
+      opacity: 0;
+      animation: cardPop 0.9s forwards;
+    }
+
+    /* stagger animation delays */
+    .doctor-card:nth-child(1){ animation-delay: 0.12s; }
+    .doctor-card:nth-child(2){ animation-delay: 0.18s; }
+    .doctor-card:nth-child(3){ animation-delay: 0.24s; }
+    .doctor-card:nth-child(4){ animation-delay: 0.30s; }
+    .doctor-card:nth-child(5){ animation-delay: 0.36s; }
+    .doctor-card:nth-child(6){ animation-delay: 0.42s; }
+    .doctor-card:nth-child(7){ animation-delay: 0.48s; }
+    .doctor-card:nth-child(8){ animation-delay: 0.54s; }
+    .doctor-card:nth-child(9){ animation-delay: 0.60s; }
+    .doctor-card:nth-child(10){ animation-delay: 0.66s; }
+
+    .doctor-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      background: rgba(255,255,255,0.09);
+      box-shadow: 0 18px 40px rgba(0,224,255,0.12);
+    }
+
+    .doctor-card img.photo {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-body {
+      padding: 18px 20px 10px;
+      text-align: center;
+    }
+
+    .card-body h3 {
+      margin: 8px 0 6px;
+      color: #00e0ff;
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .card-body p.role {
+      margin: 0 0 12px;
+      color: #d7eef6;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .card-body p.exp {
+      margin: 0 0 16px;
+      color: #bfeefc;
+      font-size: 0.88rem;
+    }
+
+    .view-btn {
+      display: inline-block;
+      text-decoration: none;
+      padding: 10px 24px;
+      border-radius: 999px;
+      font-weight: 700;
+      background: linear-gradient(90deg, #00e0ff, #4de1ff);
+      color: #072027;
+      box-shadow: 0 8px 22px rgba(0,224,255,0.18);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .view-btn:hover{ transform: translateY(-3px) scale(1.03); box-shadow: 0 12px 32px rgba(0,224,255,0.25); }
+
+    /* page footer consistent with services look */
+    footer {
+      text-align: center;
+      padding: 28px 18px;
+      color: #dfeff4;
+      background: linear-gradient(90deg, rgba(0,0,0,0.06), rgba(0,0,0,0.04));
+      margin-top: 20px;
+      font-size: 0.95rem;
+    }
+
+    /* KEYFRAMES — reuse same ones from services */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-36px); } to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes cardPop {
+      from { opacity: 0; transform: translateY(18px) scale(0.995); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* responsive tweaks */
+    @media (max-width:900px) {
+      .doctor-grid { padding: 40px 28px; gap: 20px; }
+      header { padding: 56px 18px; }
+    }
+    @media (max-width:480px) {
+      header h1 { font-size: 28px; }
+      .doctor-card img.photo { height: 180px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Meet Our Doctors</h1>
+    <p>Dedicated specialists — proudly working under <strong>Vital Link</strong></p>
+  </header>
+
+  <main class="doctor-grid">
+    <!-- 10 doctor cards (images from randomuser for demo). Replace href targets with real profile pages -->
+    <article class="doctor-card">
+      <img class="photo" src="https://randomuser.me/api/portraits/men/32.jpg" alt="Dr. Rahul Mehta">
+      <div class="card-body">
+        <h3>Dr. Rahul Mehta</h3>
+        <p class="role">Cardiologist</p>
+        <p class="exp">12 yrs experience</p>
+        <a class="view-btn" href="doctor1.html">View Profile</a>
+      </div>
+    </article>
+
+    <article class="doctor-card">
+      <img class="photo" src="https://randomuser.me/api/portraits/women/45.jpg" alt="Dr. Aisha Kapoor">
+      <div class="card-body">
+        <h3>Dr. Aisha Kapoor</h3>
+        <p class="role">Neurologist</p>
+        <p class="exp">10 yrs experience</p>
+        <a class="view-btn" href="doctor2.html"">View Profile</a>
+      </div>
+    </article>
+
+    <article class="doctor-card">
+      <img class="photo" src="https://randomuser.me/api/portraits/men/14.jpg" alt="Dr. Sameer Verma">
+      <div class="card-body">
+        <h3>Dr. Sameer Verma</h3>
+        <p class="role">Orthopedic Surgeon</p>
+        <p class="exp">9 yrs experience</p>
+        <a class="view-btn" href="doctor3.html"">View Profile</a>
+      </div>
+    </article>
+
+    <article class="doctor-card">
+      <img class="photo" src="https://randomuser.me/api/portraits/women/25.jpg" alt="Dr. Nisha Reddy">
+      <div class="card-body">
+        <h3>Dr. Nisha Reddy</h3>
+        <p class="role">Pediatrician</p>
+        <p class="exp">8 yrs experience</p>
+        <a class="view-btn" href="doctor4.html"">View Profile</a>
+      </div>
+    </article>
+
+    <article class="doctor-card">
+      <img class="photo" src="https://randomuser.me/api/portraits/men/52.jpg" alt="Dr. Arjun Singh">
+      <div class="card-body">
+        <h3>Dr. Arjun Singh</h3>
+        <p class="role">General Physician</p>
+        <p class="exp">11 yrs experience</p>
+        <a class="view-btn" href="doctor5.html"">View Profile</a>
+      </div>
+    </article>
+
+    <article class="doctor-card">
+      <img class="photo" src="https://randomuser.me/api/portraits/women/54.jpg" alt="Dr. Sneha Das">
+      <div class="card-body">
+        <h3>Dr. Sneha Das</h3>
+        <p class="role">Dermatologist</p>
+        <p class="exp">7 yrs experience</p>
+        <a class="view-btn" href="doctor6.html"">View Profile</a>
+      </div>
+    </article>
+
+    <article class="doctor-card">
+      <img class="photo" src="https://randomuser.me/api/portraits/men/62.jpg" alt="Dr. Vivek Sharma">
+      <div class="card-body">
+        <h3>Dr. Vivek Sharma</h3>
+        <p class="role">Oncologist</p>
+        <p class="exp">15 yrs experience</p>
+        <a class="view-btn" href="doctor7.html"">View Profile</a>
+      </div>
+    </article>
+
+    <article class="doctor-card">
+      <img class="photo" src="https://randomuser.me/api/portraits/women/29.jpg" alt="Dr. Priya Menon">
+      <div class="card-body">
+        <h3>Dr. Priya Menon</h3>
+        <p class="role">Gynecologist</p>
+        <p class="exp">10 yrs experience</p>
+        <a class="view-btn" href="doctor8.html"">View Profile</a>
+      </div>
+    </article>
+
+    <article class="doctor-card">
+      <img class="photo" src="https://randomuser.me/api/portraits/men/26.jpg" alt="Dr. Karan Bhatt">
+      <div class="card-body">
+        <h3>Dr. Karan Bhatt</h3>
+        <p class="role">Psychiatrist</p>
+        <p class="exp">9 yrs experience</p>
+        <a class="view-btn" href="doctor9.html"">View Profile</a>
+      </div>
+    </article>
+
+    <article class="doctor-card">
+      <img class="photo" src="https://randomuser.me/api/portraits/women/56.jpg" alt="Dr. Meera Nair">
+      <div class="card-body">
+        <h3>Dr. Meera Nair</h3>
+        <p class="role">Endocrinologist</p>
+        <p class="exp">13 yrs experience</p>
+        <a class="view-btn" href="doctor10.html"">View Profile</a>
+      </div>
+    </article>
+
+  </main>
+
+  <footer>
+    © 2025 Vital Link Healthcare — Empowering Wellness with Innovation
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prescription OCR Scanner | Vital Link</title>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+    }
+
+    body {
+      background: #e3f2fd;
+      color: #0d47a1;
+      min-height: 100vh;
+      padding-top: 80px;
+    }
+
+    /* --- Site Header & Navigation --- */
+    .site-header {
+      background-color: #0d47a1;
+      box-shadow: 0 2px 4px rgba(13, 71, 161, 0.2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 5%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+    }
+    
+    .logo img { 
+      height: 45px; 
+      width: auto;
+      object-fit: contain;
+    }
+    
+    .main-nav { 
+      display: flex; 
+      gap: 20px; 
+    }
+    
+    .main-nav a {
+      color: white;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 20px;
+      transition: all 0.3s;
+    }
+    
+    .main-nav a:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+      transform: translateY(-2px);
+    }
+    
+    .logout-btn {
+      background-color: #64b5f6;
+      color: white !important;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: 700;
+      transition: all 0.3s;
+    }
+    
+    .logout-btn:hover { 
+      background-color: #0a3a8a;
+      transform: translateY(-2px);
+    }
+
+    .container {
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 25px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .upload-box {
+      background: white;
+      padding: 40px;
+      border-radius: 15px;
+      border: 3px dashed #0d47a1;
+      text-align: center;
+      width: 80%;
+      max-width: 600px;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 5px 15px rgba(13, 71, 161, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .upload-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: #64b5f6;
+    }
+
+    .upload-box:hover { 
+      background: rgba(13, 71, 161, 0.05);
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(13, 71, 161, 0.15);
+    }
+
+    .upload-box input { 
+      display: none; 
+    }
+
+    .upload-box p {
+      font-size: 1.2em;
+      font-weight: 600;
+      color: #0d47a1;
+      margin-bottom: 0;
+    }
+
+    .preview { 
+      margin-top: 20px; 
+      max-width: 300px; 
+      border-radius: 10px; 
+      border: 2px solid #64b5f6;
+      box-shadow: 0 5px 15px rgba(13, 71, 161, 0.1);
+    }
+
+    #progress { 
+      margin-top: 15px; 
+      color: #0d47a1;
+      font-weight: 600;
+    }
+
+    .results {
+      width: 90%;
+      max-width: 800px;
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(13, 71, 161, 0.1);
+      border: 1px solid #e3f2fd;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .results::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: #64b5f6;
+    }
+
+    .results h2 {
+      color: #0d47a1;
+      margin-bottom: 20px;
+      font-size: 1.5em;
+      border-bottom: 2px solid #e3f2fd;
+      padding-bottom: 10px;
+    }
+
+    pre {
+      background: #f5fbff;
+      padding: 20px;
+      border-radius: 10px;
+      overflow-x: auto;
+      color: #0d47a1;
+      border: 1px solid #e3f2fd;
+      font-family: 'Courier New', monospace;
+      line-height: 1.4;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(13, 71, 161, 0.1);
+    }
+
+    th, td {
+      border: 1px solid #e3f2fd;
+      padding: 12px 15px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #0d47a1;
+      color: white;
+      font-weight: 600;
+    }
+
+    td {
+      background-color: #f5fbff;
+      color: #0d47a1;
+    }
+
+    .btn {
+      background: #0d47a1;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 50px;
+      font-size: 1em;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 5px 15px rgba(13, 71, 161, 0.3);
+    }
+
+    .btn:hover { 
+      background: #64b5f6;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(13, 71, 161, 0.4);
+    }
+
+    .actions {
+      display: flex;
+      gap: 15px;
+      margin-top: 25px;
+      justify-content: center;
+    }
+
+    .saved-list {
+      width: 90%;
+      max-width: 800px;
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(13, 71, 161, 0.1);
+      border: 1px solid #e3f2fd;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .saved-list::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: #64b5f6;
+    }
+
+    .saved-list h2 {
+      color: #0d47a1;
+      margin-bottom: 20px;
+      font-size: 1.5em;
+      border-bottom: 2px solid #e3f2fd;
+      padding-bottom: 10px;
+    }
+
+    .saved-item {
+      background: #f5fbff;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #e3f2fd;
+      position: relative;
+      transition: all 0.3s;
+    }
+
+    .saved-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(13, 71, 161, 0.1);
+    }
+
+    .saved-item strong {
+      color: #0d47a1;
+      font-size: 1.1em;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .saved-item button {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: #ff416c;
+      border: none;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9em;
+      font-weight: 600;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .saved-item button:hover {
+      background: #e0355f;
+      transform: translateY(-2px);
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 30px;
+      width: 100%;
+    }
+
+    .page-header h1 {
+      font-size: 2.5em;
+      color: #0d47a1;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .page-header p {
+      font-size: 1.1em;
+      color: #0d47a1;
+      opacity: 0.8;
+    }
+
+    @media (max-width: 768px) {
+      .main-nav { 
+        display: none; 
+      }
+      
+      .container {
+        padding: 20px;
+      }
+      
+      .upload-box {
+        width: 95%;
+        padding: 30px 20px;
+      }
+      
+      .results, .saved-list {
+        width: 95%;
+        padding: 20px;
+      }
+      
+      .page-header h1 {
+        font-size: 2em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Site Header with Navigation -->
+  <header class="site-header">
+    <div class="logo">
+      <img src="vital-link-logo.png" alt="Vital Link Logo">
+    </div>
+    <nav class="main-nav">
+      <a href="patient-dashboard.html">Dashboard</a>
+      <a href="billing.html">Bills</a>
+      <a href="index.html" class="logout-btn">Log Out</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <div class="page-header">
+      <h1>Prescription Scanner</h1>
+      <p>Upload and scan your medical prescriptions with AI-powered OCR technology</p>
+    </div>
+
+    <label class="upload-box" id="uploadBox">
+      <input type="file" id="fileInput" accept="image/*" />
+      <p><i class="fas fa-file-upload"></i> Click or drag an image of a prescription to upload</p>
+    </label>
+    
+    <img id="preview" class="preview" style="display:none;" />
+    
+    <button id="scanBtn" class="btn" style="display:none;">
+      <i class="fas fa-search"></i> Scan Prescription
+    </button>
+    
+    <p id="progress"></p>
+
+    <div id="results" class="results" style="display:none;">
+      <h2><i class="fas fa-file-alt"></i> Extracted Text</h2>
+      <pre id="ocrText"></pre>
+
+      <h2><i class="fas fa-table"></i> Structured Prescription Data</h2>
+      <table id="parsedTable">
+        <thead>
+          <tr>
+            <th><i class="fas fa-pills"></i> Medicine</th>
+            <th><i class="fas fa-prescription-bottle"></i> Dosage</th>
+            <th><i class="fas fa-clock"></i> Frequency</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <div class="actions">
+        <button class="btn" id="saveBtn">
+          <i class="fas fa-save"></i> Save Prescription
+        </button>
+      </div>
+    </div>
+
+    <div id="savedPrescriptions" class="saved-list" style="display:none;">
+      <h2><i class="fas fa-history"></i> Saved Prescriptions</h2>
+      <div id="prescriptionList"></div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'patient_prescriptions_v1';
+    const fileInput = document.getElementById("fileInput");
+    const preview = document.getElementById("preview");
+    const scanBtn = document.getElementById("scanBtn");
+    const progress = document.getElementById("progress");
+    const results = document.getElementById("results");
+    const ocrText = document.getElementById("ocrText");
+    const saveBtn = document.getElementById("saveBtn");
+    const savedPrescriptions = document.getElementById("savedPrescriptions");
+    const prescriptionList = document.getElementById("prescriptionList");
+
+    document.getElementById("uploadBox").addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", handleFile);
+
+    function handleFile(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      preview.src = url;
+      preview.style.display = "block";
+      scanBtn.style.display = "inline-block";
+    }
+
+    scanBtn.addEventListener("click", async () => {
+      progress.textContent = "Scanning...";
+      results.style.display = "none";
+      ocrText.textContent = "";
+      const image = preview.src;
+
+      try {
+        const { data: { text } } = await Tesseract.recognize(image, 'eng', {
+          logger: m => progress.textContent = `${m.status} ${(m.progress * 100).toFixed(0)}%`
+        });
+
+        progress.textContent = "Scan complete!";
+        ocrText.textContent = text.trim();
+        results.style.display = "block";
+        parsePrescription(text);
+      } catch (err) {
+        progress.textContent = "Error: " + err.message;
+      }
+    });
+
+    function parsePrescription(text) {
+      const lines = text.split(/\n+/).map(l => l.trim()).filter(Boolean);
+      const medicineRegex = /\b([A-Z][a-zA-Z0-9\-]+)\b/g;
+      const dosageRegex = /(\d+ ?mg|\d+ ?ml|\d+ ?tab|\d+ ?caps?)/gi;
+      const frequencyRegex = /(once|twice|daily|morning|night|after meals|before meals|2\s?x\s?day|3\s?x\s?day)/gi;
+
+      const parsedData = [];
+
+      for (const line of lines) {
+        const med = (line.match(medicineRegex) || []).join(" ");
+        const dose = (line.match(dosageRegex) || []).join(" ");
+        const freq = (line.match(frequencyRegex) || []).join(" ");
+        if (med || dose || freq) parsedData.push({ med, dose, freq });
+      }
+
+      const tbody = document.querySelector("#parsedTable tbody");
+      tbody.innerHTML = "";
+      parsedData.forEach(({ med, dose, freq }) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${med || '-'}</td><td>${dose || '-'}</td><td>${freq || '-'}</td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+    saveBtn.addEventListener("click", () => {
+      const prescriptions = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      const text = ocrText.textContent.trim();
+      if (!text) {
+        alert("Scan a prescription before saving!");
+        return;
+      }
+      const newEntry = {
+        id: Date.now(),
+        text: text,
+        date: new Date().toLocaleString()
+      };
+      prescriptions.push(newEntry);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(prescriptions));
+      alert("Prescription saved!");
+      loadSavedPrescriptions();
+    });
+
+    function deletePrescription(id) {
+      let prescriptions = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      prescriptions = prescriptions.filter(p => p.id !== id);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(prescriptions));
+      loadSavedPrescriptions();
+    }
+
+    function loadSavedPrescriptions() {
+      const prescriptions = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      prescriptionList.innerHTML = "";
+      if (prescriptions.length === 0) {
+        savedPrescriptions.style.display = "none";
+        return;
+      }
+      savedPrescriptions.style.display = "block";
+      prescriptions.reverse().forEach(p => {
+        const div = document.createElement("div");
+        div.className = "saved-item";
+        div.innerHTML = `
+          <strong><i class="fas fa-calendar"></i> ${p.date}</strong><br>
+          ${p.text.substring(0, 180)}...
+          <button onclick="deletePrescription(${p.id})">
+            <i class="fas fa-trash"></i> Delete
+          </button>
+        `;
+        prescriptionList.appendChild(div);
+      });
+    }
+
+    loadSavedPrescriptions();
+  </script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Attack Risk Analyzer | Vital Link</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}"> 
+</head>
+<body class="analyzer-page">
+
+    <div class="analyzer-container">
+
+        <header class="analyzer-header">
+            <div class="logo-title">
+                <span class="icon">❤️</span> 
+                <h1>Heart Attack Risk Analyzer</h1>
+            </div>
+            <div class="user-actions">
+                <a href="{{ url_for('profile') }}">Back to Dashboard</a>
+            </div>
+        </header>
+
+        <main class="analyzer-main">
+
+            <!-- General Settings -->
+            <section class="analyzer-card settings-card">
+                <h2 class="card-title">General Settings</h2>
+                <div class="form-group">
+                    <label>Choose Language</label>
+                    <div class="radio-group">
+                        <input type="radio" id="lang-english" name="language" value="english" checked>
+                        <label for="lang-english">English</label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Patient Demographics -->
+            <section class="analyzer-card demographics-card">
+                <h2 class="card-title">Patient Demographics</h2>
+                <div class="form-group">
+                    <label for="age">Age</label>
+                    <input type="number" id="age" value="0" placeholder="e.g., 52" min="18" max="120">
+                </div>
+                <div class="form-group">
+                    <label>Gender</label>
+                    <div class="radio-group">
+                        <input type="radio" id="gender-male" name="gender" value="1" checked>
+                        <label for="gender-male">Male</label>
+                        <input type="radio" id="gender-female" name="gender" value="0">
+                        <label for="gender-female">Female</label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Vital Signs -->
+            <section class="analyzer-card vitals-card">
+                <h2 class="card-title">Vital Signs</h2>
+                <div class="form-group">
+                    <label for="heart-rate">Heart Rate (bpm)</label>
+                    <input type="number" id="heart-rate" value="0" placeholder="e.g., 61" min="30" max="200">
+                </div>
+                <div class="form-group">
+                    <label for="systolic-bp">Systolic BP (mmHg)</label>
+                    <input type="number" id="systolic-bp" value="0" placeholder="e.g., 112" min="60" max="250">
+                </div>
+                <div class="form-group">
+                    <label for="diastolic-bp">Diastolic BP (mmHg)</label>
+                    <input type="number" id="diastolic-bp" value="0" placeholder="e.g., 58" min="30" max="150">
+                </div>
+            </section>
+
+            <!-- Lab Results -->
+            <section class="analyzer-card labs-card">
+                <h2 class="card-title">Lab Results</h2>
+                <div class="form-group">
+                    <label for="blood-sugar">Blood Sugar (mg/dL)</label>
+                    <input type="number" id="blood-sugar" value="0" placeholder="e.g., 90" min="0" max="500">
+                </div>
+                <div class="form-group">
+                    <label for="ck-mb">CK-MB (ng/mL)</label>
+                    <input type="number" id="ck-mb" value="0" placeholder="e.g., 5" min="0" max="100">
+                </div>
+                <div class="form-group">
+                    <label for="troponin">Troponin (ng/mL)</label>
+                    <input type="number" id="troponin" value="0" placeholder="e.g., 0.04" step="0.01" min="0" max="10">
+                </div>
+            </section>
+
+            <!-- Analyze Button -->
+            <button class="action-button primary-button">Analyze Risk</button>
+
+            <!-- Prediction Result -->
+            <section class="analyzer-card result-card">
+                <h2 class="card-title">Prediction Result</h2>
+                <div class="result-display">
+                    <p id="prediction-result-text">Enter data and click 'Analyze Risk' to see the prediction.</p>
+                </div>
+            </section>
+
+            <!-- Download Report -->
+            <button class="action-button secondary-button">Download Report</button>
+
+            <!-- Full Report -->
+            <section class="analyzer-card full-report-card">
+                <h2 class="card-title">Full Report</h2>
+                <div class="result-display">
+                    <pre id="full-report-text">Detailed analysis will appear here after calculation.</pre>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="analyzer-footer">
+            <p>&copy; 2025 Vital Link. All Rights Reserved.</p>
+        </footer>
+
+    </div> 
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script>
+    const { jsPDF } = window.jspdf;
+
+    const primaryButton = document.querySelector('.primary-button');
+    const secondaryButton = document.querySelector('.secondary-button');
+    secondaryButton.style.display = 'none';
+
+    primaryButton.addEventListener('click', () => {
+        document.getElementById('prediction-result-text').textContent = "Analyzing...";
+        primaryButton.disabled = true;
+
+        const data = new FormData();
+        data.append('age', document.getElementById('age').value);
+        data.append('gender', document.querySelector('input[name="gender"]:checked').value);
+        data.append('heart_rate', document.getElementById('heart-rate').value);
+        data.append('systolic_bp', document.getElementById('systolic-bp').value);
+        data.append('diastolic_bp', document.getElementById('diastolic-bp').value);
+        data.append('blood_sugar', document.getElementById('blood-sugar').value);
+        data.append('ck_mb', document.getElementById('ck-mb').value);
+        data.append('troponin', document.getElementById('troponin').value);
+
+        fetch('/analyzer/predict', {
+            method: 'POST',
+            body: data
+        })
+        .then(response => response.json())
+        .then(result => {
+            const prediction = result.prediction;
+            document.getElementById('prediction-result-text').textContent = prediction;
+
+            const reportText = `
+VITAL LINK HEART ATTACK RISK ANALYSIS REPORT
+
+Analysis Date: ${new Date().toLocaleString()}
+Generated By: Vital Link Analyzer Tool
+---
+1. PATIENT DATA:
+Age: ${document.getElementById('age').value}
+Gender: ${document.querySelector('input[name="gender"]:checked').nextElementSibling.textContent}
+---
+2. VITAL SIGNS:
+Heart Rate: ${document.getElementById('heart-rate').value} bpm
+Systolic BP: ${document.getElementById('systolic-bp').value} mmHg
+Diastolic BP: ${document.getElementById('diastolic-bp').value} mmHg
+---
+3. LAB RESULTS:
+Blood Sugar: ${document.getElementById('blood-sugar').value} mg/dL
+CK-MB: ${document.getElementById('ck-mb').value} ng/mL
+Troponin: ${document.getElementById('troponin').value} ng/mL
+
+---
+FINAL PREDICTION: ${prediction.toUpperCase()}
+---
+Disclaimer: This tool is for informational purposes only and does not constitute medical advice.
+            `;
+            document.getElementById('full-report-text').textContent = reportText;
+
+            primaryButton.disabled = false;
+            secondaryButton.style.display = 'block';
+        })
+        .catch(error => {
+            document.getElementById('prediction-result-text').textContent = `Error: ${error}`;
+            primaryButton.disabled = false;
+        });
+    });
+
+    secondaryButton.addEventListener('click', () => {
+        const doc = new jsPDF();
+        const reportContent = document.getElementById('full-report-text').textContent;
+        const lines = doc.splitTextToSize(reportContent, 180);
+        let y = 20;
+
+        for (let i = 0; i < lines.length; i++) {
+            if (y > 280) { doc.addPage(); y = 10; }
+            doc.text(lines[i], 15, y);
+            y += 7;
+        }
+
+        const fileName = `VitalLink_RiskReport_${new Date().toISOString().slice(0,10)}.pdf`;
+        doc.save(fileName);
+    });
+    </script>
+
+</body>
+</html>
